@@ -416,3 +416,13 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+def deduplicate_init_items(seq) -> list:
+    """Preserve order while removing duplicate init__ entries."""
+    seen = set()
+    out = []
+    for item in (seq or []):
+        if item not in seen:
+            seen.add(item)
+            out.append(item)
+    return out
